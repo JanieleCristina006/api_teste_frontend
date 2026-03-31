@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Tipo {
+  MAGIA
+  CRIATURA
+}
+
+enum Classe {
+  MAGO
+  PALADINO
+  CACADOR
+  DRUIDA
+  QUALQUER
+}
+
+model Card {
+  id        Int     @id @default(autoincrement())
+  nome      String
+  descricao String
+  ataque    Int
+  defesa    Int
+  tipo      Tipo
+  classe    Classe
+}
